@@ -1,107 +1,23 @@
 import { useEffect, useState, FormEvent, ReactNode } from 'react'
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
-import { Moon, Sun, Menu, X, Download, Mail, Linkedin, Github } from 'lucide-react'
+import { ArrowUpRight, BarChart3, Megaphone, Target, TrendingUp, Users, Sparkles, Menu, X, Mail, Linkedin, Github, Download, Sun, Moon, ChevronDown } from 'lucide-react'
 
 type Item = { title: string; org?: string; date?: string; text?: string; url?: string; objective?: string; contribution?: string; outcome?: string; tools?: string; repo?: string; image?: string }
 type Data = { name: string; headline: string; intro: string; about: string[]; photo: string; cv: string; email: string; linkedin: string; githubUsername: string; formEndpoint: string; skills: Record<string, string[]> } & Record<'education'|'experience'|'projects'|'research'|'visits'|'certifications'|'achievements', Item[]>
-type Repo = { id: number; name: string; description: string | null; language: string | null; html_url: string; updated_at: string }
-
-const btn = 'inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 font-medium hover:border-accent'
-const field = 'w-full rounded-lg border border-line bg-transparent p-3'
-
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return <section id={id} className="grid scroll-mt-20 gap-6 border-t border-line py-14 md:grid-cols-[220px_1fr]">
-    <h2 className="text-2xl font-semibold">{title}</h2><div className="min-w-0">{children}</div></section>
-}
-function Rows({ items }: { items: Item[] }) {
-  return <ul className="space-y-7">{items.map(i => <li key={i.title}>
-    <h3 className="font-semibold">{i.url ? <a className="underline" href={i.url}>{i.title}</a> : i.title}</h3>
-    <p className="text-muted">{[i.org, i.date].filter(Boolean).join(', ')}</p>
-    {i.text && <p className="mt-1 max-w-prose">{i.text}</p>}</li>)}</ul>
-}
-function Project({ p }: { p: Item }) {
-  const [open, setOpen] = useState(false)
-  return <article className="border-b border-line pb-6">
-    <h3 className="text-xl font-semibold">{p.title}</h3><p className="text-muted">{p.date}</p>
-    <p className="my-2">{p.text}</p><p className="text-2xl font-semibold text-accent">{p.outcome}</p>
-    <button className="mt-3 underline" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide details' : 'Show details'}</button>
-    <AnimatePresence>{open && <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
-      {([['Objective', p.objective], ['My contribution', p.contribution], ['Tools', p.tools]]).map(([k, v]) => v && <p key={k} className="mt-2"><b>{k}: </b>{v}</p>)}
-      {p.repo && <a className="underline" href={p.repo}>View on GitHub</a>}
-      {p.image && <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" className="mt-3 rounded-lg" />}
-    </motion.div>}</AnimatePresence></article>
-}
-function Repos({ user }: { user: string }) {
-  const [repos, setRepos] = useState<Repo[]>(), [error, setError] = useState(false)
-  useEffect(() => { fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=updated&per_page=6`)
-    .then(r => r.ok ? r.json() : Promise.reject()).then(setRepos).catch(() => setError(true)) }, [user])
-  if (error) return <p>Repositories couldn’t load. <a className="underline" href={`https://github.com/${user}`}>View them on GitHub</a>.</p>
-  if (!repos) return <p>Loading repositories…</p>
-  if (!repos.length) return <p>No public repositories yet.</p>
-  return <Rows items={repos.map(r => ({ title: r.name, url: r.html_url, org: r.language ?? undefined, date: 'updated ' + new Date(r.updated_at).toLocaleDateString('en-IN'), text: r.description ?? undefined }))} />
-}
-function Contact({ d }: { d: Data }) {
-  const [status, setStatus] = useState('')
-  async function send(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const form = e.currentTarget, body = new FormData(form)
-    if (body.get('_gotcha')) return
-    if (!d.formEndpoint) {
-      location.href = `mailto:${d.email}?subject=${encodeURIComponent('Portfolio enquiry from ' + body.get('name'))}&body=${encodeURIComponent(body.get('message') + '\n\nReply to: ' + body.get('email'))}`
-      return setStatus('Your email app should open with the message. Press send there.')
-    }
-    setStatus('Sending…')
-    try {
-      const r = await fetch(d.formEndpoint, { method: 'POST', body, headers: { Accept: 'application/json' } })
-      if (!r.ok) throw new Error()
-      form.reset(); setStatus('Message sent.')
-    } catch { setStatus('Message not sent. Please email me directly.') }
-  }
-  return <form onSubmit={send} className="max-w-md space-y-3">
-    <label className="block">Name<input name="name" required className={field} /></label>
-    <label className="block">Email<input name="email" type="email" required className={field} /></label>
-    <label className="block">Message<textarea name="message" rows={4} required className={field} /></label>
-    <input name="_gotcha" tabIndex={-1} aria-hidden className="hidden" />
-    <button className={btn}>Send message</button><p role="status">{status}</p></form>
-}
-export default function App() {
-  const [d, setD] = useState<Data>(), [failed, setFailed] = useState(false), [menu, setMenu] = useState(false)
-  const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
-  useEffect(() => { fetch('content.json').then(r => r.json()).then(setD).catch(() => setFailed(true)) }, [])
-  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark])
-  if (!d) return <p className="p-8">{failed ? 'Content couldn’t load. Check content.json.' : 'Loading…'}</p>
-  const nav = ['about', 'education', 'skills', ...(d.experience.length ? ['experience'] : []), 'projects', 'research', 'certifications', 'achievements', ...(d.githubUsername ? ['github'] : []), 'contact']
-  return <MotionConfig reducedMotion="user">
-    <header className="sticky top-0 z-10 border-b border-line bg-bg">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-        <a href="#top" className="font-semibold">{d.name}</a>
-        <div className="flex gap-3">
-          <button aria-label="Toggle dark mode" onClick={() => setDark(!dark)}>{dark ? <Sun /> : <Moon />}</button>
-          <button aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
-        </div></div>
-      {menu && <nav className="mx-auto flex max-w-5xl flex-wrap gap-4 px-5 pb-4 capitalize">{nav.map(n => <a key={n} href={'#' + n} onClick={() => setMenu(false)}>{n}</a>)}</nav>}
-    </header>
-    <main id="top" className="mx-auto max-w-5xl px-5">
-      <div className="grid items-center gap-8 py-16 md:grid-cols-[1fr_260px]">
-        <div><h1 className="text-5xl font-semibold tracking-tight md:text-7xl">{d.name}</h1>
-          <p className="mt-4 text-2xl text-accent">{d.headline}</p><p className="mt-3 max-w-prose text-muted">{d.intro}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a className={btn} href={d.cv} download><Download size={18} />Download CV</a>
-            <a className={btn} href="#contact"><Mail size={18} />Contact me</a>
-            <a className={btn} href={d.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} />LinkedIn</a>
-            {d.githubUsername && <a className={btn} href={`https://github.com/${d.githubUsername}`}><Github size={18} />GitHub</a>}
-          </div></div>
-        <img src={d.photo} alt={d.name} className="order-first aspect-[4/5] w-44 rounded-2xl border border-line object-cover object-top shadow-2xl ring-4 ring-accent/20 md:order-none md:w-full" />
-      </div>
-      <Section id="about" title="About me">{d.about.map(a => <p key={a} className="mb-3 max-w-prose">{a}</p>)}</Section>
-      <Section id="education" title="Education"><div className="border-l-2 border-accent pl-5"><Rows items={d.education} /></div></Section>
-      <Section id="skills" title="Skills"><dl className="grid gap-6 sm:grid-cols-2">{Object.entries(d.skills).map(([k, v]) => <div key={k}><dt className="font-semibold">{k}</dt><dd className="text-muted">{v.join(', ')}</dd></div>)}</dl></Section>
-      {d.experience.length > 0 && <Section id="experience" title="Experience"><Rows items={d.experience} /></Section>}
-      <Section id="projects" title="Live projects"><div className="space-y-6">{d.projects.map(p => <Project key={p.title} p={p} />)}</div><h3 className="mb-4 mt-10 text-xl font-semibold">Industrial visits</h3><Rows items={d.visits} /></Section>
-      <Section id="research" title="Research"><Rows items={d.research} /></Section>
-      <Section id="certifications" title="Certifications"><Rows items={d.certifications} /></Section>
-      <Section id="achievements" title="Achievements"><Rows items={d.achievements} /></Section>
-      {d.githubUsername && <Section id="github" title="GitHub"><Repos user={d.githubUsername} /></Section>}
-      <Section id="contact" title="Contact"><p className="mb-5"><a className="underline break-all" href={'mailto:' + d.email}>{d.email}</a></p><Contact d={d} /></Section>
-    </main></MotionConfig>
-}
+const button='inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-bold text-ink transition hover:-translate-y-0.5 hover:shadow-lg'
+const outline='inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold transition hover:border-lime hover:text-lime'
+function Section({id,kicker,title,children}:{id:string;kicker:string;title:string;children:ReactNode}){return <section id={id} className="scroll-mt-24 py-20 md:py-24"><div className="mb-10 max-w-2xl"><p className="kicker">{kicker}</p><h2 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">{title}</h2></div>{children}</section>}
+function Pill({children}:{children:ReactNode}){return <span className="rounded-full border border-white/15 bg-white/[.04] px-3 py-1.5 text-xs text-white/70">{children}</span>}
+function Project({p,index}:{p:Item;index:number}){const [open,setOpen]=useState(false);return <motion.article initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:index*.08}} className="group rounded-3xl border border-white/10 bg-panel p-6 md:p-8"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="kicker">Campaign / case study · {p.date}</p><h3 className="mt-3 text-2xl font-bold">{p.title}</h3></div><span className="rounded-full bg-lime/10 p-3 text-lime"><Megaphone size={22}/></span></div><p className="mt-4 max-w-2xl leading-7 text-white/65">{p.text}</p>{p.outcome&&<div className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-lime/10 px-4 py-3 text-lime"><TrendingUp size={19}/><strong>{p.outcome}</strong></div>}<button onClick={()=>setOpen(!open)} aria-expanded={open} className="mt-6 flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-lime">{open?'Close case study':'Explore case study'}<ChevronDown size={16} className={open?'rotate-180 transition':'transition'}/></button><AnimatePresence>{open&&<motion.div initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} className="overflow-hidden"><div className="mt-5 grid gap-4 border-t border-white/10 pt-5 md:grid-cols-3">{[['Objective',p.objective],['My role',p.contribution],['Channels & tools',p.tools]].map(([k,v])=><div key={k}><p className="kicker">{k}</p><p className="mt-2 text-sm leading-6 text-white/70">{v||'Details available on request.'}</p></div>)}</div>{p.repo&&<a className="mt-4 inline-flex items-center gap-1 text-lime" href={p.repo}>Project link <ArrowUpRight size={16}/></a>}{p.image&&<img src={p.image} alt={p.title} className="mt-5 rounded-xl"/>}</motion.div>}</AnimatePresence></motion.article>}
+function Contact({d}:{d:Data}){const [status,setStatus]=useState('');async function send(e:FormEvent<HTMLFormElement>){e.preventDefault();const form=e.currentTarget,body=new FormData(form);if(body.get('_gotcha'))return;if(!d.formEndpoint){location.href=`mailto:${d.email}?subject=${encodeURIComponent('Portfolio enquiry from '+body.get('name'))}&body=${encodeURIComponent(body.get('message')+'\n\nReply to: '+body.get('email'))}`;setStatus('Your email app should open with your message.');return}setStatus('Sending…');try{const r=await fetch(d.formEndpoint,{method:'POST',body,headers:{Accept:'application/json'}});if(!r.ok)throw Error();form.reset();setStatus('Message sent.')}catch{setStatus('Please email me directly instead.')}}return <form onSubmit={send} className="grid max-w-xl gap-3"><input name="name" required placeholder="Your name" className="field"/><input name="email" type="email" required placeholder="Your email" className="field"/><textarea name="message" required rows={4} placeholder="Tell me about your opportunity…" className="field"/><input name="_gotcha" tabIndex={-1} className="hidden"/><button className={button+" w-fit"}>Send a message <ArrowUpRight size={17}/></button><p role="status" className="text-sm text-white/60">{status}</p></form>}
+function App(){const[d,setD]=useState<Data>(),[menu,setMenu]=useState(false),[dark,setDark]=useState(true);useEffect(()=>{fetch('content.json').then(r=>r.json()).then(setD)},[]);useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);if(!d)return <div className="min-h-screen bg-ink p-10 text-white">Loading portfolio…</div>;const nav=['About','Campaigns','Research','Skills','Credentials','Contact'];const stats=[{value:'10',label:'Affiliate sales',icon:TrendingUp},{value:'₹25K',label:'Brand launch sales',icon:Target},{value:String(d.research.length),label:'Research projects',icon:BarChart3}];return <MotionConfig reducedMotion="user"><div className="min-h-screen overflow-hidden bg-ink text-white"><header className="sticky top-0 z-30 border-b border-white/10 bg-ink/90 backdrop-blur-xl"><div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><a href="#home" className="text-lg font-black tracking-tight">GD<span className="text-lime">.</span><span className="ml-2 text-xs font-medium tracking-[.18em] text-white/45">MARKETING PORTFOLIO</span></a><nav className="hidden items-center gap-7 md:flex">{nav.map(n=><a key={n} href={'#'+n.toLowerCase()} className="text-sm text-white/60 transition hover:text-lime">{n}</a>)}</nav><div className="flex items-center gap-3"><button aria-label="Toggle theme" onClick={()=>setDark(!dark)} className="rounded-full border border-white/15 p-2 text-white/70">{dark?<Sun size={17}/>:<Moon size={17}/>}</button><button className="rounded-full border border-white/15 p-2 md:hidden" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><a href="#contact" className="hidden rounded-full bg-lime px-4 py-2 text-xs font-bold text-ink sm:inline-flex">LET'S TALK <ArrowUpRight size={14}/></a></div></div>{menu&&<nav className="grid gap-3 border-t border-white/10 px-6 py-5 md:hidden">{nav.map(n=><a key={n} href={'#'+n.toLowerCase()} onClick={()=>setMenu(false)}>{n}</a>)}</nav>}</header>
+<main id="home" className="mx-auto max-w-6xl px-5"><section className="relative grid min-h-[690px] items-center gap-12 py-20 md:grid-cols-[1.2fr_.8fr]"><div className="absolute -left-48 top-12 h-96 w-96 rounded-full bg-lime/10 blur-[110px]"/><div className="relative z-10"><div className="mb-7 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-4 py-2 text-xs font-bold tracking-wide text-lime"><Sparkles size={14}/> DIGITAL MARKETING · BRAND STRATEGY · ANALYTICS</div><p className="kicker">Hello, I'm</p><h1 className="mt-4 text-6xl font-black leading-[.98] tracking-[-.06em] md:text-8xl">{d.name.split(' ')[0]}<br/><span className="text-lime">{d.name.split(' ').slice(1).join(' ')}</span></h1><p className="mt-6 max-w-xl text-xl font-semibold text-white/85">{d.headline}</p><p className="mt-4 max-w-xl leading-8 text-white/55">{d.intro}</p><div className="mt-8 flex flex-wrap gap-3"><a href="#campaigns" className={button}>Explore my campaigns <ArrowUpRight size={17}/></a><a href={d.cv} download className={outline}><Download size={16}/> Download CV</a></div><div className="mt-10 flex flex-wrap gap-5 text-sm text-white/50"><a href={d.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-lime"><Linkedin size={17}/> LinkedIn</a><a href={'https://github.com/'+d.githubUsername} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-lime"><Github size={17}/> GitHub</a><a href={'mailto:'+d.email} className="flex items-center gap-2 hover:text-lime"><Mail size={17}/> Email</a></div></div><div className="relative mx-auto w-full max-w-[390px]"><div className="absolute -inset-4 rotate-6 rounded-[2rem] border border-lime/30 bg-lime/5"/><div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-panel p-3 shadow-2xl"><img src={d.photo} alt={'Formal portrait of '+d.name} className="aspect-[4/5] w-full rounded-[1.5rem] object-cover object-top"/><div className="flex items-center justify-between px-3 py-4"><div><p className="font-bold">{d.name}</p><p className="text-xs text-white/50">Marketing & business enthusiast</p></div><span className="rounded-full bg-lime p-2 text-ink"><ArrowUpRight size={18}/></span></div></div><div className="absolute -bottom-7 -left-8 rounded-2xl border border-white/10 bg-panel px-5 py-4 shadow-xl"><p className="text-xs text-white/50">Brand launch result</p><p className="text-2xl font-black text-lime">₹25,000 <span className="text-xs font-medium text-white/50">/ 60 days</span></p></div></div></section>
+<div className="grid gap-3 border-y border-white/10 py-7 sm:grid-cols-3">{stats.map(s=><div key={s.label} className="flex items-center gap-4 rounded-2xl bg-panel/70 p-5"><span className="rounded-xl bg-lime/10 p-3 text-lime"><s.icon size={22}/></span><div><p className="text-2xl font-black">{s.value}</p><p className="text-xs text-white/50">{s.label}</p></div></div>)}</div>
+<Section id="about" kicker="01 / About" title="Marketing is where creativity meets measurable impact."><div className="grid gap-8 md:grid-cols-[1fr_.8fr]"><div className="space-y-4 text-lg leading-8 text-white/65">{d.about.map(a=><p key={a}>{a}</p>)}</div><div className="rounded-3xl border border-white/10 bg-panel p-7"><p className="kicker">My approach</p><div className="mt-5 space-y-5">{[{i:Target,t:'Understand the audience',x:'Start with customer needs and market context.'},{i:Megaphone,t:'Build the message',x:'Shape a clear brand story and channel strategy.'},{i:BarChart3,t:'Measure the outcome',x:'Use results and insights to improve performance.'}].map(a=><div className="flex gap-4" key={a.t}><a.i className="shrink-0 text-lime"/><div><h3 className="font-bold">{a.t}</h3><p className="mt-1 text-sm text-white/50">{a.x}</p></div></div>)}</div></div></div></Section>
+<Section id="campaigns" kicker="02 / Selected work" title="Campaigns, brands & real-world projects."><div className="grid gap-5">{d.projects.map((p,i)=><Project key={p.title} p={p} index={i}/>)}</div><h3 className="mb-5 mt-14 text-xl font-bold">Industry exposure</h3><div className="grid gap-4 md:grid-cols-2">{d.visits.map(v=><div key={v.title} className="rounded-2xl border border-white/10 p-6"><p className="kicker">{v.date} · {v.org}</p><h4 className="mt-3 font-bold">{v.title}</h4><p className="mt-2 text-sm leading-6 text-white/55">{v.text}</p></div>)}</div></Section>
+<Section id="research" kicker="03 / Insights" title="Research-led thinking beyond the campaign."><div className="grid gap-4 md:grid-cols-2">{d.research.map((r,i)=><article key={r.title} className="rounded-2xl border border-white/10 bg-panel p-6"><p className="kicker">Research 0{i+1} · {r.date}</p><h3 className="mt-3 text-lg font-bold leading-snug">{r.title}</h3><p className="mt-2 text-xs text-lime">{r.org}</p><p className="mt-4 text-sm leading-7 text-white/55">{r.text}</p></article>)}</div></Section>
+<Section id="skills" kicker="04 / Capabilities" title="The tools behind the ideas."><div className="grid gap-4 md:grid-cols-2">{Object.entries(d.skills).map(([k,v],i)=><div key={k} className="rounded-2xl border border-white/10 bg-panel p-6"><p className="kicker">Capability 0{i+1}</p><h3 className="mb-4 mt-2 text-xl font-bold">{k}</h3><div className="flex flex-wrap gap-2">{v.map(s=><Pill key={s}>{s}</Pill>)}</div></div>)}</div></Section>
+<Section id="credentials" kicker="05 / Credentials" title="Learning, leadership & recognition."><div className="grid gap-8 md:grid-cols-2"><div><h3 className="mb-5 text-xl font-bold">Certifications</h3><div className="space-y-4">{d.certifications.map(c=><div key={c.title} className="border-b border-white/10 pb-4"><p className="font-semibold">{c.title}</p><p className="mt-1 text-sm text-white/50">{c.org} · {c.date}</p>{c.text&&<p className="mt-2 text-sm text-white/60">{c.text}</p>}{c.url&&<a className="mt-2 inline-flex items-center gap-1 text-sm text-lime" href={c.url} target="_blank">View credential <ArrowUpRight size={14}/></a>}</div>)}</div></div><div><h3 className="mb-5 text-xl font-bold">Achievements & education</h3><div className="space-y-4">{d.achievements.map(a=><div key={a.title} className="border-b border-white/10 pb-4"><p className="font-semibold">{a.title}</p><p className="text-sm text-white/50">{a.org} · {a.date}</p>{a.text&&<p className="mt-1 text-sm text-white/60">{a.text}</p>}</div>)}</div><h3 className="mb-4 mt-8 text-xl font-bold">Education</h3>{d.education.map(e=><div key={e.title} className="mb-3"><p className="font-semibold">{e.title}</p><p className="text-sm text-white/50">{e.org} · {e.date}</p></div>)}</div></div></Section>
+<Section id="contact" kicker="06 / Contact" title="Have a brand, campaign or opportunity in mind?"><div className="grid gap-10 md:grid-cols-[.8fr_1fr]"><div><p className="max-w-sm leading-7 text-white/55">Let's connect and explore how marketing, communication and data can create meaningful business outcomes.</p><a className="mt-6 inline-flex items-center gap-2 text-lime" href={'mailto:'+d.email}>{d.email} <ArrowUpRight size={16}/></a><div className="mt-5 flex gap-3"><a href={d.linkedin} aria-label="LinkedIn" className="rounded-full border border-white/15 p-3 hover:border-lime"><Linkedin/></a><a href={'https://github.com/'+d.githubUsername} aria-label="GitHub" className="rounded-full border border-white/15 p-3 hover:border-lime"><Github/></a></div></div><Contact d={d}/></div></Section>
+<footer className="flex flex-wrap justify-between gap-3 border-t border-white/10 py-8 text-xs text-white/40"><span>© {new Date().getFullYear()} {d.name}. Built around curiosity, creativity & impact.</span><a href="#home" className="hover:text-lime">Back to top ↑</a></footer></main></div></MotionConfig>}
+export default App
