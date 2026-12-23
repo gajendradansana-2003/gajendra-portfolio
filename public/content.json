@@ -1,0 +1,32 @@
+{"name":"Gajendra Dansana","headline":"MBA candidate in Digital Marketing and HR",
+"intro":"I study digital marketing and HR at Lovely Professional University and put it to work in live market projects.",
+"about":["I am pursuing an MBA in Digital Marketing and HR after a B.Com (Hons.) in Accounts from Sambalpur University.","My interests span brand building, social media and affiliate marketing, HR analytics and corporate finance research. My strengths include selling, negotiation, adaptability and diligence.","My goal is to grow in roles that combine marketing, people and data."],
+"photo":"photo.png","cv":"Gajendra_Dansana_CV.pdf","email":"gajendradansana9@gmail.com",
+"linkedin":"https://www.linkedin.com/in/gajendra-dansana-b08230443/","githubUsername":"","formEndpoint":"",
+"education":[
+{"title":"MBA, Digital Marketing and HR (pursuing)","org":"Lovely Professional University, Phagwara, Punjab","date":"Aug 2026 – expected 2028"},
+{"title":"B.Com (Hons.), Accounts: 62.4%","org":"Sambalpur University, Odisha","date":"Jul 2021 – Sep 2025"},
+{"title":"Intermediate: 58%","org":"Rotary Public School, Baragada, Odisha","date":"Jul 2019 – Sep 2019"}],
+"experience":[],
+"projects":[
+{"title":"NOOR-AE-ADA brand transformation","date":"Aug – Oct 2026","text":"Marketing live project at LPU to turn unbranded earrings into a brand.","objective":"Build a brand identity and take it to market.","contribution":"Developed the brand identity and led the market launch.","outcome":"₹25,000 in sales within 60 days.","tools":"","repo":"","image":""},
+{"title":"GUPPY MOM affiliate marketing","date":"Ongoing, Dec 2026","text":"Affiliate marketing project at LPU.","objective":"Promote the product and convert interest into sales.","contribution":"Ran social media campaigns.","outcome":"10 product sales.","tools":"Instagram, LinkedIn","repo":"","image":""}],
+"research":[
+{"title":"Capital Structure Decisions of Hindustan Construction Company Limited (FY2022 – FY2026)","org":"Co-authored book chapter, LPU","date":"Dec 2026","text":"Used financial ratio analysis to assess how capital structure affects cost of capital and firm value."},
+{"title":"Social Sector Spending in Odisha (FY2020-21 to FY2024-25)","org":"Research paper, ICSSR-RAC","date":"Oct 2026","text":"Analysed five years of expenditure data to identify fiscal trends and shifting priorities."},
+{"title":"Evaluating the Cost of Capital of Wipro Limited (FY2021 – FY2025)","org":"Co-authored book chapter, LPU","date":"Oct 2026","text":"Calculated and compared cost of capital across five years."}],
+"visits":[
+{"title":"RCC pipe manufacturing unit","org":"Kapurthala, Punjab","date":"Nov 2026","text":"Analysed the manufacturing process and applied operations management concepts."},
+{"title":"B.D. Agro","org":"Kapurthala, Punjab","date":"Sep 2026","text":"Studied resource use, quality control and process efficiency."}],
+"skills":{"Human resources":["HR analytics","People management"],"Data analytics":["MS Excel","Power BI","Tableau (training)","Google Sheets","Google Analytics"],"Digital marketing":["SEO","Social media management","Google Ads","Canva"],"Business":["Selling","Negotiation"],"Technical":["MS Office","PowerPoint"],"Communication and leadership":["Adaptability","Diligence","People management"],"Languages":["English","Hindi","Odia"]},
+"certifications":[
+{"title":"Social Media for Graphic Designers","org":"LinkedIn Learning","date":"Dec 2026","url":""},
+{"title":"Digital Marketing Foundations","org":"LinkedIn Learning","date":"Nov 2026","url":""},
+{"title":"EY Learning Solution","org":"EY","date":"Sep 2026 – ongoing","url":""},
+{"title":"SDC: Excel, Power BI, Tableau","org":"LPU","date":"Aug – Oct 2026","url":""}],
+"achievements":[
+{"title":"Prize winner, Mind Quest 1 and 2","org":"IBM Day, LPU","date":"Dec 2026","text":"Recognised by IBM for problem-solving and quiz performance."},
+{"title":"3rd place, Management Mosaic 3.0","org":"Business management competition, LPU","date":"Sep 2026"},
+{"title":"Boardroom Battles group discussion","org":"Participant, LPU","date":"Dec 2026"},
+{"title":"Corporate Communication Lab group discussion","org":"Participant, LPU","date":"Dec 2026"},
+{"title":"Case-Craft financial case presentation","org":"Participant, LPU","date":"Nov 2026"}]}
