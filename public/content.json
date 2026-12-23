@@ -1,13 +1,13 @@
 {
   "name": "Gajendra Dansana",
-  "headline": "MBA candidate in Digital Marketing and HR",
-  "intro": "I study digital marketing and HR at Lovely Professional University and put it to work in live market projects.",
+  "headline": "MBA Candidate | Digital Marketing & Human Resources",
+  "intro": "MBA candidate at Lovely Professional University with hands-on experience in brand transformation, affiliate marketing, business research and industrial operations. Interested in combining marketing strategy, people management and data-led decision-making.",
   "about": [
-    "I am pursuing an MBA in Digital Marketing and HR after a B.Com (Hons.) in Accounts from Sambalpur University.",
-    "My interests span brand building, social media and affiliate marketing, HR analytics and corporate finance research. My strengths include selling, negotiation, adaptability and diligence.",
-    "My goal is to grow in roles that combine marketing, people and data."
+    "I am pursuing an MBA in Digital Marketing and HR at Lovely Professional University after completing a B.Com (Hons.) in Accounts from Sambalpur University.",
+    "My practical work includes the NOOR-AE-ADA brand transformation project, GUPPY MOM affiliate marketing campaigns and industrial visits focused on manufacturing and operations.",
+    "My academic interests include corporate finance, capital structure, cost of capital and public expenditure research. I enjoy combining analytical thinking with communication, selling and people-management skills."
   ],
-  "photo": "profile-photo.webp",
+  "photo": "photo.png",
   "cv": "Gajendra_Dansana_CV.pdf",
   "email": "gajendradansana9@gmail.com",
   "linkedin": "https://www.linkedin.com/in/gajendra-dansana-b08230443/",
@@ -33,157 +33,142 @@
   "experience": [],
   "projects": [
     {
-      "title": "NOOR-AE-ADA brand transformation",
-      "date": "Aug – Oct 2026",
-      "text": "Marketing live project at LPU to turn unbranded earrings into a brand.",
-      "objective": "Build a brand identity and take it to market.",
-      "contribution": "Developed the brand identity and led the market launch.",
-      "outcome": "₹25,000 in sales within 60 days.",
-      "tools": "",
-      "repo": "",
-      "image": ""
+      "title": "GUPPY MOM | Affiliate Marketing Project",
+      "date": "Dec 2026 · Ongoing · LPU",
+      "text": "Executed social media marketing campaigns on Instagram and LinkedIn to promote GUPPY MOM.",
+      "objective": "Promote the product and drive customer acquisition.",
+      "contribution": "Created and executed social media campaigns across Instagram and LinkedIn.",
+      "outcome": "10 product sales generated through affiliate marketing.",
+      "tools": "Instagram, LinkedIn"
     },
     {
-      "title": "GUPPY MOM affiliate marketing",
-      "date": "Ongoing, Dec 2026",
-      "text": "Affiliate marketing project at LPU.",
-      "objective": "Promote the product and convert interest into sales.",
-      "contribution": "Ran social media campaigns.",
-      "outcome": "10 product sales.",
-      "tools": "Instagram, LinkedIn",
-      "repo": "",
-      "image": ""
+      "title": "NOOR-AE-ADA | Brand Transformation & Market Positioning",
+      "date": "Aug–Oct 2026 · Marketing Live Project · LPU",
+      "text": "Developed a brand identity for previously unbranded earrings and led the market launch.",
+      "objective": "Build a recognisable brand and introduce the products to the market.",
+      "contribution": "Developed brand identity, supported market positioning and led the launch.",
+      "outcome": "₹25,000 in sales within 60 days.",
+      "tools": "Branding, market positioning, customer engagement"
     }
   ],
   "research": [
     {
-      "title": "Capital Structure Decisions of Hindustan Construction Company Limited (FY2022 – FY2026)",
-      "org": "Co-authored book chapter, LPU",
+      "title": "Capital Structure Decisions of Hindustan Construction Company Limited (FY2022–FY2026)",
+      "org": "Co-authored Book Chapter · LPU",
       "date": "Dec 2026",
-      "text": "Used financial ratio analysis to assess how capital structure affects cost of capital and firm value."
+      "text": "Conducted financial ratio analysis to evaluate the impact of capital structure decisions on leverage, cost of capital and firm value."
     },
     {
-      "title": "Social Sector Spending in Odisha (FY2020-21 to FY2024-25)",
-      "org": "Research paper, ICSSR-RAC",
+      "title": "Social Sector Spending in Odisha (FY2020–21 to FY2024–25)",
+      "org": "Research Paper · ICSSR-RAC",
       "date": "Oct 2026",
-      "text": "Analysed five years of expenditure data to identify fiscal trends and shifting priorities."
+      "text": "Analysed five years of state social sector expenditure data, using comparative analysis and structured data tables to identify fiscal trends and shifting policy priorities."
     },
     {
-      "title": "Evaluating the Cost of Capital of Wipro Limited (FY2021 – FY2025)",
-      "org": "Co-authored book chapter, LPU",
+      "title": "Evaluating the Cost of Capital of Wipro Limited: A Five-Year Analysis (FY2021–FY2025)",
+      "org": "Co-authored Book Chapter · LPU",
       "date": "Oct 2026",
-      "text": "Calculated and compared cost of capital across five years."
+      "text": "Analysed five years of financial data to calculate and compare Wipro Limited’s cost of capital."
     }
   ],
   "visits": [
     {
-      "title": "RCC pipe manufacturing unit",
-      "org": "Kapurthala, Punjab",
+      "title": "Industrial Visit — RCC Pipe Manufacturing Unit",
+      "org": "Kapurthala, Punjab · LPU",
       "date": "Nov 2026",
-      "text": "Analysed the manufacturing process and applied operations management concepts."
+      "text": "Analysed the manufacturing process and production workflow, applying classroom operations management concepts to real-world industrial practice."
     },
     {
-      "title": "B.D. Agro",
-      "org": "Kapurthala, Punjab",
+      "title": "Industrial Visit — B.D. Agro",
+      "org": "Kapurthala, Punjab · LPU",
       "date": "Sep 2026",
-      "text": "Studied resource use, quality control and process efficiency."
+      "text": "Observed operations and production workflow, with focus on resource utilisation, quality control and process efficiency."
     }
   ],
   "skills": {
+    "Digital marketing": [
+      "Brand positioning",
+      "Social media management",
+      "Affiliate marketing",
+      "SEO",
+      "Google Ads",
+      "Google Analytics",
+      "Canva"
+    ],
+    "Data & tools": [
+      "MS Excel",
+      "Power BI",
+      "Tableau",
+      "Google Sheets",
+      "PowerPoint",
+      "MS Office"
+    ],
     "Human resources": [
       "HR analytics",
       "People management"
     ],
-    "Data analytics": [
-      "MS Excel",
-      "Power BI",
-      "Tableau (training)",
-      "Google Sheets",
-      "Google Analytics"
-    ],
-    "Digital marketing": [
-      "SEO",
-      "Social media management",
-      "Google Ads",
-      "Canva"
-    ],
-    "Business": [
+    "Business & interpersonal": [
+      "Negotiation",
       "Selling",
-      "Negotiation"
-    ],
-    "Technical": [
-      "MS Office",
-      "PowerPoint"
-    ],
-    "Communication and leadership": [
       "Adaptability",
-      "Diligence",
-      "People management"
-    ],
-    "Languages": [
-      "English",
-      "Hindi",
-      "Odia"
+      "Diligence"
     ]
   },
   "certifications": [
     {
-      "title": "Certificate of Merit — Third Position, Management Mosaic 3.0",
-      "org": "Mittal School of Business, Lovely Professional University",
-      "date": "11 November 2026",
-      "text": "Awarded for securing Third Position in the Management Mosaic 3.0 business management competition.",
-      "url": "certificates/management-mosaic-3-merit.webp"
-    },
-    {
       "title": "Social Media for Graphic Designers",
       "org": "LinkedIn Learning",
-      "date": "Dec 2026",
-      "url": ""
+      "date": "Dec 2026"
     },
     {
       "title": "Digital Marketing Foundations",
       "org": "LinkedIn Learning",
-      "date": "Nov 2026",
-      "url": ""
+      "date": "Nov 2026"
     },
     {
       "title": "EY Learning Solution",
       "org": "EY",
-      "date": "Sep 2026 – ongoing",
-      "url": ""
+      "date": "Sep 2026 – Ongoing"
     },
     {
-      "title": "SDC: Excel, Power BI, Tableau",
-      "org": "LPU",
-      "date": "Aug – Oct 2026",
-      "url": ""
+      "title": "SDC — Excel, Power BI and Tableau",
+      "org": "Lovely Professional University",
+      "date": "Aug–Oct 2026"
+    },
+    {
+      "title": "Certificate of Merit — Third Position, Management Mosaic 3.0",
+      "org": "Mittal School of Business, Lovely Professional University",
+      "date": "11 Nov 2026",
+      "text": "Awarded for securing third position in the business management competition.",
+      "url": "certificates/management-mosaic-3-merit.webp"
     }
   ],
   "achievements": [
     {
-      "title": "Prize winner, Mind Quest 1 and 2",
-      "org": "IBM Day, LPU",
+      "title": "Prize Winner — Mind Quest 1 & 2",
+      "org": "IBM Day · LPU",
       "date": "Dec 2026",
       "text": "Recognised by IBM for problem-solving and quiz performance."
     },
     {
-      "title": "3rd place, Management Mosaic 3.0",
-      "org": "Business management competition, LPU",
-      "date": "Sep 2026"
+      "title": "Third Position — Management Mosaic 3.0",
+      "org": "Business Management Competition · LPU",
+      "date": "Sep 2026",
+      "text": "Recognised for business management, strategic thinking and teamwork."
     },
     {
-      "title": "Boardroom Battles group discussion",
-      "org": "Participant, LPU",
+      "title": "Boardroom Battles — Group Discussion Competition",
+      "org": "LPU",
       "date": "Dec 2026"
     },
     {
-      "title": "Corporate Communication Lab group discussion",
-      "org": "Participant, LPU",
+      "title": "Corporate Communication Lab — Group Discussion Competition",
+      "org": "LPU",
       "date": "Dec 2026"
     },
     {
-      "title": "Case-Craft financial case presentation",
-      "org": "Participant, LPU",
+      "title": "Case-Craft — Financial Case Study Presentation",
+      "org": "LPU",
       "date": "Nov 2026"
     }
   ]
