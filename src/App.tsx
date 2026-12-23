@@ -91,7 +91,7 @@ export default function App() {
             <a className={btn} href={d.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} />LinkedIn</a>
             {d.githubUsername && <a className={btn} href={`https://github.com/${d.githubUsername}`}><Github size={18} />GitHub</a>}
           </div></div>
-        <img src={d.photo} alt={d.name} className="order-first w-44 rounded-[50%] md:order-none md:w-full" />
+        <img src={d.photo} alt={d.name} className="order-first aspect-[4/5] w-44 rounded-2xl border border-line object-cover object-top shadow-2xl ring-4 ring-accent/20 md:order-none md:w-full" />
       </div>
       <Section id="about" title="About me">{d.about.map(a => <p key={a} className="mb-3 max-w-prose">{a}</p>)}</Section>
       <Section id="education" title="Education"><div className="border-l-2 border-accent pl-5"><Rows items={d.education} /></div></Section>
